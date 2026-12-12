@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudsql-rightsizer"
+version = "0.1.0"
+description = "Turn Cloud SQL utilization metrics into a defensible tier change, cost delta and change request."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "OpeYemi Ishola" }]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+gcp = ["google-cloud-monitoring>=2.20"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+rightsizer = "rightsizer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rightsizer*"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

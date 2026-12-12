@@ -1,0 +1,8 @@
+# SAMPLE list prices for estimation only — replace with your region's current
+# Cloud SQL Enterprise pricing (or committed-use rates) before relying on totals.
+pricing:
+  currency: USD
+  vcpu_hour: 0.0413
+  gb_ram_hour: 0.007
+  ha_multiplier: 2.0
+  hours_per_month: 730

@@ -1,0 +1,12 @@
+# Sizing policy — tune per organisation; nothing in code is hardcoded.
+policy:
+  percentile: 0.95            # sizing driven by p95, not max (max is in the report)
+  target_cpu_p95: 0.60        # leave 40% CPU headroom at p95
+  target_mem_p95: 0.80        # Postgres uses RAM for cache; 80% at p95 is healthy
+  min_vcpu: 1
+  max_vcpu: 96
+  min_gb_per_vcpu: 0.9        # Cloud SQL custom machine limits
+  max_gb_per_vcpu: 6.5
+  mem_step_mb: 256
+  min_change_pct: 0.10        # don't churn a restart for <10% memory change
+  downsize_requires_days: 14  # never shrink prod on less than two weeks of data
